@@ -1,10 +1,6 @@
 let monsterArts = {};
 
 
-function showMonsterArt(name) {
-    document.getElementById('ascii-art').innerText = monsterArts[name] || '';
-}
-
 function showMonsterArt(monstro) {
   if (!monstro || !monstro.arte) return;
   fetch(monstro.arte)

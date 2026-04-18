@@ -42,6 +42,15 @@ function flashDamage(elementId) {
   }, 300);
 }
 
+function flashHeal(elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+
+  el.style.backgroundColor = 'darkgreen';
+  setTimeout(() => {
+    el.style.backgroundColor = '';
+  }, 300);
+}
 
 function updateHealthStatusText() {
     const status = document.getElementById('result');

@@ -45,6 +45,9 @@ if (currentAttack === 'system') {
     } else {
         takeDirectDamage();
     }
+    if (playerHP > 0 && monsterHP > 0) {
+        setTimeout(turnoDoMonstro, 800);
+    }
 } else {
     if (parseInt(userInput) === correctAnswer) {
         attackMonster(currentAttack === 'cartesian' ? 2 : 1);
@@ -164,11 +167,6 @@ function useMagic() {
     document.getElementById('result').innerHTML = "❤️ Sua vida já está cheia!";
   }
 }
-
-// Quando o jogador ou monstro sofre dano
-flashDamage('player-health-bar');
-// ou
-flashDamage('monster-health-bar');
 
 function evadeChallenge() {
     document.getElementById('challenge').classList.add('hidden');

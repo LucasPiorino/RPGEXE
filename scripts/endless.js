@@ -48,9 +48,34 @@ function spawnMonstroEndless() {
   maxMonsterHP = monstroAtual.hp;
 
   configurarMonstro(monstroAtual);
-  showMonsterArt(monstroAtual.nome);
+  showMonsterArt(monstroAtual);
 
 }
+
+const buffsDisponiveis = [
+  {
+    nome: "+1 HP Máximo",
+    efeito: () => {
+      maxPlayerHP++;
+      playerHP = Math.min(playerHP + 1, maxPlayerHP);
+      updateStatus();
+    }
+  },
+  {
+    nome: "+1 Uso de Cura",
+    efeito: () => {
+      usosDeCura++;
+      updateStatus();
+    }
+  },
+  {
+    nome: "Restaurar HP Completo",
+    efeito: () => {
+      playerHP = maxPlayerHP;
+      updateStatus();
+    }
+  }
+];
 
 function mostrarEscolhaBuff() {
   document.getElementById("buff-escolha").classList.remove("hidden");
